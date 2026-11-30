@@ -1,0 +1,41 @@
+{
+  "name": "avrupa-ahsap",
+  "version": "1.0.0",
+  "description": "Avrupa Ahşap sipariş uygulaması",
+  "author": "Avrupa Ahşap",
+  "main": "windows-main.cjs",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^42.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.avrupaahsap.desktop",
+    "productName": "Avrupa Ahşap",
+    "files": [
+      "index.html",
+      "app.js",
+      "manifest.json",
+      "icon.svg",
+      "sw.js",
+      "windows-main.cjs",
+      "*.png",
+      "*.jpg",
+      "*.css"
+    ],
+    "win": {
+      "target": "nsis",
+      "artifactName": "Avrupa-Ahsap-Setup.exe"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    }
+  }
+}
