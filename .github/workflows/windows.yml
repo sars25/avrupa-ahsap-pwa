@@ -1,0 +1,32 @@
+name: Windows EXE
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'app.js'
+      - 'package.json'
+      - 'windows-main.cjs'
+      - '.github/workflows/windows.yml'
+      - '*.png'
+      - '*.css'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - run: npm install
+      - run: npm run build:win
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Avrupa-Ahsap-Windows
+          path: dist/Avrupa-Ahsap-Setup.exe
+          if-no-files-found: error
