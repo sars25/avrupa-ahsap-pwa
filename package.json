@@ -15,7 +15,7 @@
   },
   "build": {
     "appId": "com.avrupaahsap.desktop",
-    "productName": "Avrupa Ahşap",
+    "productName": "avrupaahsap",
     "files": [
       "index.html",
       "app.js",
@@ -29,7 +29,7 @@
     ],
     "win": {
       "target": "nsis",
-      "artifactName": "Avrupa-Ahsap-Setup.exe"
+      "artifactName": "avrupaahsap-Setup.exe"
     },
     "nsis": {
       "oneClick": false,
