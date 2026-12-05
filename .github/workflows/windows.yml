@@ -7,6 +7,8 @@ on:
       - 'index.html'
       - 'app.js'
       - 'package.json'
+      - 'manifest.json'
+      - 'sw.js'
       - 'windows-main.cjs'
       - '.github/workflows/windows.yml'
       - '*.png'
@@ -28,5 +30,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: Avrupa-Ahsap-Windows
-          path: dist/Avrupa-Ahsap-Setup.exe
+          path: dist/avrupaahsap-Setup.exe
           if-no-files-found: error
